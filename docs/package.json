@@ -2,7 +2,7 @@
   "name": "ident-docs",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.29.2",
+  "packageManager": "pnpm@12.27.0",
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
@@ -10,23 +10,13 @@
   },
   "devDependencies": {
     "@braintree/sanitize-url": "^7.1.2",
-    "cytoscape": "^3.33.3",
+    "cytoscape": "^3.35.0",
     "cytoscape-cose-bilkent": "^4.1.0",
-    "dayjs": "^1.11.20",
+    "dayjs": "^1.11.23",
     "debug": "^4.4.3",
-    "mermaid": "^11.16.1",
-    "vitepress": "^1.6.0",
-    "vitepress-plugin-llms": "^1.12.2",
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-llms": "^1.15.0",
     "vitepress-plugin-mermaid": "^2.0.17"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ],
-    "overrides": {
-      "vite": "^6.4.2",
-      "esbuild": "^0.25.0",
-      "mermaid>katex": "^0.18.2"
-    }
   }
 }

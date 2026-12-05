@@ -70,8 +70,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Enable Corepack
-        run: corepack enable
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: ident/package.json
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Format
@@ -82,6 +84,12 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Build docs
+        if: github.event_name != 'pull_request'
+        working-directory: docs
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm docs:build
 
   backend:
     name: Backend
@@ -188,8 +196,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Enable Corepack
-        run: corepack enable
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: ident/package.json
       - name: Install web dependencies
         working-directory: ident
         run: pnpm install --frozen-lockfile

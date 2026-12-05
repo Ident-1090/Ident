@@ -4,6 +4,7 @@
 dist/
 
 # Frontend local state and build output.
+.pnpm-store/
 ident/.env.local
 ident/node_modules/
 ident/dist/

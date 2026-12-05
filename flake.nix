@@ -11,7 +11,6 @@
       systems = [
         "aarch64-darwin"
         "aarch64-linux"
-        "x86_64-darwin"
         "x86_64-linux"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
@@ -19,9 +18,9 @@
       toolsFor =
         pkgs:
         let
-          goPkg = pkgs.go_1_26 or pkgs.go;
+          goPkg = pkgs.go_1_27 or pkgs.go;
           nodePkg = pkgs.nodejs_24 or pkgs.nodejs;
-          pnpmPkg = pkgs.pnpm_10 or pkgs.pnpm;
+          pnpmPkg = pkgs.callPackage ./nix/pnpm.nix { };
         in
         {
           inherit goPkg nodePkg pnpmPkg;
@@ -29,10 +28,13 @@
             goPkg
             nodePkg
             pnpmPkg
+            pkgs.coreutils
             pkgs.git
+            pkgs.gnused
             pkgs.nfpm
             pkgs.ripgrep
             pkgs.rsync
+            pkgs.stdenv.cc
           ];
         };
     in

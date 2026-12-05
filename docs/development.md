@@ -91,4 +91,14 @@ rewrite", run `gofmt -w identd/` and re-stage.
 ```
 
 This builds the web app, stages it for embedding, and writes the `identd` binary.
-Nix users can run `nix run .#build-identd` instead.
+The Nix development shell and build commands support Linux on x86-64 and ARM64,
+and macOS on Apple Silicon. To build with Nix, run `nix run .#build-identd`.
+
+For 32-bit Raspberry Pi OS (ARMv7), install the `identd-linux-armv7.deb`
+release package on the receiver. Building that package from source requires a
+64-bit build host with pnpm and nFPM. From the repository root, cross-compile
+the package into `dist/packages/`:
+
+```sh
+CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 ./scripts/package-identd.sh deb
+```

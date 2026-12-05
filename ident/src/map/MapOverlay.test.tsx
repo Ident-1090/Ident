@@ -7,7 +7,15 @@
 import type { CSSProperties } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { resetPreferencesStoreForTests } from "../data/preferences";
 import { useIdentStore } from "../data/store";
 import type { Aircraft } from "../data/types";
@@ -182,6 +190,9 @@ function createStubMap(overrides?: {
     }));
     host.appendChild(inspector);
   }
+  const mapRoot = host.parentElement ?? host;
+  document.body.appendChild(mapRoot);
+  onTestFinished(() => mapRoot.remove());
   const m: StubMap = {
     project: vi.fn(
       overrides?.project ??

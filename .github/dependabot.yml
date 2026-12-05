@@ -13,6 +13,8 @@ multi-ecosystem-groups:
 
 updates:
   - package-ecosystem: "npm"
+    cooldown:
+      default-days: 7
     directory: "/ident"
     schedule:
       interval: "weekly"
@@ -25,11 +27,33 @@ updates:
       - "frontend"
     groups:
       frontend:
+        dependency-type: "production"
+      frontend-tooling:
+        dependency-type: "development"
+
+  - package-ecosystem: "npm"
+    cooldown:
+      default-days: 7
+    directory: "/docs"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "10:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    groups:
+      documentation:
         patterns:
           - "*"
 
   - package-ecosystem: "gomod"
+    cooldown:
+      default-days: 7
     directory: "/identd"
+    allow:
+      - dependency-type: "all"
     schedule:
       interval: "weekly"
       day: "tuesday"
@@ -45,19 +69,35 @@ updates:
           - "*"
 
   - package-ecosystem: "github-actions"
+    cooldown:
+      default-days: 7
     directory: "/"
     patterns:
       - "*"
     multi-ecosystem-group: "infra"
 
   - package-ecosystem: "docker"
+    cooldown:
+      default-days: 7
     directory: "/"
     patterns:
       - "*"
     multi-ecosystem-group: "infra"
 
   - package-ecosystem: "docker-compose"
-    directory: "/packaging"
+    cooldown:
+      default-days: 7
+    directories:
+      - "/"
+      - "/packaging"
+    patterns:
+      - "*"
+    multi-ecosystem-group: "infra"
+
+  - package-ecosystem: "nix"
+    cooldown:
+      default-days: 7
+    directory: "/"
     patterns:
       - "*"
     multi-ecosystem-group: "infra"

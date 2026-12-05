@@ -2,7 +2,7 @@
 
 FROM --platform=$BUILDPLATFORM node:26-bookworm AS web
 WORKDIR /src/ident
-COPY ident/package.json ident/pnpm-lock.yaml ./
+COPY ident/package.json ident/pnpm-workspace.yaml ident/pnpm-lock.yaml ./
 RUN PNPM_VERSION="$(node -p 'require("./package.json").packageManager.split("@").pop()')" \
   && npm install -g "pnpm@${PNPM_VERSION}" \
   && pnpm install --frozen-lockfile
@@ -10,7 +10,7 @@ COPY schemas/ /src/schemas/
 COPY ident/ ./
 RUN pnpm build
 
-FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-bookworm AS build
 WORKDIR /src
 COPY identd/go.mod identd/go.sum ./identd/
 RUN cd identd && go mod download

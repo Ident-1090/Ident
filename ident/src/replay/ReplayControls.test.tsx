@@ -47,6 +47,16 @@ function resetStore() {
   });
 }
 
+function MobileReplayControls() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <MobileReplayFab open={open} onOpenChange={setOpen} />
+      <MobileReplayDock open={open} />
+    </>
+  );
+}
+
 describe("replay controls", () => {
   beforeEach(() => {
     (
@@ -1538,16 +1548,7 @@ describe("replay controls", () => {
   });
 
   it("mobile fab opens the dock without labeling live traffic as replay", () => {
-    function Harness() {
-      const [open, setOpen] = useState(false);
-      return (
-        <>
-          <MobileReplayFab open={open} onOpenChange={setOpen} />
-          <MobileReplayDock open={open} />
-        </>
-      );
-    }
-    act(() => root.render(<Harness />));
+    act(() => root.render(<MobileReplayControls />));
     click("Open replay");
 
     expect(useIdentStore.getState().replay.mode).toBe("live");

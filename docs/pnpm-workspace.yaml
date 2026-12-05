@@ -1,0 +1,9 @@
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - minimatch@11.0.10
+allowBuilds:
+  esbuild: true
+overrides:
+  vite: ^6.4.5
+  esbuild: ^0.25.0
+  mermaid>katex: ^0.18.2
