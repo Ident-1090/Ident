@@ -30,12 +30,12 @@
     "cmdk": "^1.1.1",
     "country-flag-icons": "^1.6.20",
     "fzstd": "^0.1.1",
-    "lucide-react": "^1.83.0",
-    "maplibre-gl": "^6.20.0",
+    "lucide-react": "^1.95.0",
+    "maplibre-gl": "^6.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "ts-pattern": "^5.9.2",
-    "zustand": "^5.1.0"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
